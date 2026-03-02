@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #7bdcb5, #70b7e6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            background: #f4f4f4;
+            padding: 50px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .input-group button {
+            padding: 15px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        .task-item {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>To-Do List</h1>
+
+    <form action="/add" method="POST" class="input-group">
+        <input type="text" name="task" placeholder="Add a new task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    {% for task in tasks %}
+    <div class="task-item">
+        <span class="{% if task[2] == 1 %}completed{% endif %}">
+            {{ task[1] }}
+        </span>
+        <div>
+            <a href="/toggle/{{ task[0] }}">✔</a>
+            <a href="/delete/{{ task[0] }}">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
